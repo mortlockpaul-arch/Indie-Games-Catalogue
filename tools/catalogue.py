@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import struct
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 
@@ -69,6 +70,22 @@ def segment(value):
     require(value.split('.')[0].upper() not in {'CON', 'PRN', 'AUX', 'NUL', *('COM' + str(i) for i in range(10)), *('LPT' + str(i) for i in range(10))}, 'Reserved folder name')
 
 
+def package_name(project):
+    # Match TorrentCatalogue.CreatePackageName, including UTF-16 length limits.
+    def clean(value, limit):
+        value = "".join("_" if unicodedata.category(char) == "Cc" or char in '<>:"/\\|?*' else char
+                        for char in value.strip())
+        return value.encode("utf-16-le")[:limit * 2].decode("utf-16-le", errors="ignore").rstrip(" .")
+
+    title = clean(project["Name"], 100)
+    device = title.split(".", 1)[0].rstrip().upper()
+    if re.fullmatch(r"CON|PRN|AUX|NUL|(?:COM|LPT)[0-9¹²³]", device):
+        title = "_" + title
+    kind = {"Source": "source", "Game": "game"}[project.get("PackageKind", "Source")]
+    version = clean(project.get("PackageVersion", ""), 128)
+    label = (version if version.lower().startswith("v") else "v" + version) if version else "version unknown"
+    return f"{title or 'Untitled'} ({kind}) {label}.zip"
+
 def validate(project):
     require(isinstance(project, dict), 'Invalid project')
     # Do not forward unknown fields that might expose machine-specific paths.
@@ -84,7 +101,7 @@ def validate(project):
         require(isinstance(project['CreatedUtc'], str), 'Invalid creation timestamp')
         datetime.fromisoformat(project['CreatedUtc'].replace('Z', '+00:00'))
     segment(project.get('FolderName'))
-    require(project.get('PackageName') == project['Id'] + '.zip', 'Invalid package name')
+    require(project.get('PackageName') in (project['Id'] + '.zip', package_name(project)), 'Invalid package name')
     for key, minimum, maximum in [('PackageBytes', 1, 101 * 1024**3), ('UnpackedBytes', 0, 100 * 1024**3), ('FileCount', 1, 100000)]:
         require(type(project.get(key)) is int and minimum <= project[key] <= maximum, 'Invalid ' + key)
     require(re.fullmatch('[0-9a-fA-F]{64}', project.get('Sha256', '')), 'Invalid SHA256')
