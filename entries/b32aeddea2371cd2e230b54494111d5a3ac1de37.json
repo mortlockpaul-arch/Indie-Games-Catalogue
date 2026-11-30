@@ -1,0 +1,26 @@
+{
+  "Version": 1,
+  "Projects": [
+    {
+      "PackageKind": "Source",
+      "PackageVersion": "",
+      "VersionDisplay": "Not recorded",
+      "Id": "ec1cf8a1e257528e89bdeae8ac5042c2",
+      "Name": "$1 Zombie Game, The (World) (XBLIG)",
+      "FolderName": "$1 Zombie Game, The (World) (XBLIG)",
+      "PackageName": "$1 Zombie Game, The (World) (XBLIG) (source) version unknown.zip",
+      "PackageBytes": 123764,
+      "UnpackedBytes": 317000,
+      "FileCount": 53,
+      "Sha256": "F1CCA7D81F7F49591764ED2801723FAFB05C6210181348289A337DA0FA7E111E",
+      "ContentSha256": "",
+      "InfoHash": "B32AEDDEA2371CD2E230B54494111D5A3AC1DE37",
+      "TorrentBase64": "ZDc6Y29tbWVudDQyOkluZGllIEdhbWVzIEJ1aWxkIE1hbmFnZXIgcHJvamVjdCBzbmFwc2hvdDEwOmNyZWF0ZWQgYnkxNzpNb25vVG9ycmVudCAzLjAuMjEzOmNyZWF0aW9uIGRhdGVpMTc5MzcxODEzNWU4OmVuY29kaW5nNTpVVEYtODQ6aW5mb2Q2Omxlbmd0aGkxMjM3NjRlNDpuYW1lNjQ6JDEgWm9tYmllIEdhbWUsIFRoZSAoV29ybGQpIChYQkxJRykgKHNvdXJjZSkgdmVyc2lvbiB1bmtub3duLnppcDEyOnBpZWNlIGxlbmd0aGkzMjc2OGU2OnBpZWNlczgwOk3gp6yWAptwcBR1xboxG6n8xRVCsqQKra2F9JvvACLPbbMveK7CdrnMUyFq8nWJdHw15h7PjcV2yYNBaX07wGMGy1IU5kropxiO7lUvWajYZWU=",
+      "IconBase64": "",
+      "CreatedUtc": "2026-11-03T15:02:16.0634276+00:00",
+      "SizeDisplay": "0.1 MB",
+      "SnapshotDisplay": "B32AEDDEA2",
+      "CreatedDisplay": "03 Nov 15:02"
+    }
+  ]
+}
