@@ -9,7 +9,9 @@ import unicodedata
 from datetime import datetime
 from pathlib import Path
 
-MAX_BYTES = 8 * 1024 * 1024
+MAX_ENTRY_BYTES = 8 * 1024 * 1024
+MAX_CATALOGUE_MIB = 32
+MAX_CATALOGUE_BYTES = MAX_CATALOGUE_MIB * 1024 * 1024
 
 
 def require(condition, message):
@@ -135,7 +137,7 @@ def build(root):
         require(not entries.is_symlink(), 'Linked entries directory')
         for path in sorted(entries.iterdir()):
             require(not path.is_symlink() and path.is_file() and path.suffix == '.json', 'Unexpected entry file')
-            require(path.stat().st_size <= MAX_BYTES, 'Entry too large')
+            require(path.stat().st_size <= MAX_ENTRY_BYTES, 'Entry too large')
             entry = json.loads(path.read_text(encoding='utf-8-sig'))
             require(entry.get('Version') == 1 and isinstance(entry.get('Projects'), list) and len(entry['Projects']) == 1, 'Each entry must contain one project')
             project = validate(entry['Projects'][0])
@@ -145,7 +147,8 @@ def build(root):
             projects.append(project)
             require(len(projects) <= 1000, 'Too many projects')
     data = json.dumps({'Version': 1, 'Projects': projects}, ensure_ascii=False, indent=2) + '\n'
-    require(len(data.encode()) <= MAX_BYTES, 'Catalogue exceeds 8 MB')
+    require(len(data.encode('utf-8')) <= MAX_CATALOGUE_BYTES,
+            f'Catalogue exceeds {MAX_CATALOGUE_MIB} MiB')
     return data
 
 
